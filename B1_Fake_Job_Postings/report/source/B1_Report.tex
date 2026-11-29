@@ -1,0 +1,33 @@
+\documentclass[10pt,twocolumn,a4paper]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,hyperref}
+\begin{document}
+\title{Task B1: Detecting Fraudulent Job Postings}
+\author{[Student Name] (Roll No. 70XXXXXX, Section [Section]) \\ AI-101 | The University of Lahore | Instructor: Dr. Muhammad Awais}
+\maketitle
+
+\section{Introduction}
+Online recruitment platforms suffer from fraudulent listings seeking personal data or advance fees. On 17,880 EMSCAD job postings (4.84% fraudulent), a calibrated Linear SVM combining structured metadata and TF-IDF n-grams reached 0.8619 fraud F1 and 0.9156 PR-AUC, outperforming text-only (0.8071) and structured-only (0.4129) pipelines.
+
+\section{Problem Statement}
+Given mixed free-text fields, categorical attributes, and binary/missingness flags, learn f : x &rarr; y &isin; {0, 1} for severe imbalance (866 fraud / 17,014 real). Success is defined by fraud-class F1 and PR-AUC rather than accuracy.
+
+\section{Dataset Used}
+We used the EMSCAD Real or Fake Job Posting dataset [1] (17,880 rows, 17 inputs; high missingness in <code>salary_range</code> and <code>company_profile</code>). HTML tags were stripped, five text fields merged, missingness indicators added, and 20k word (1,2)-gram TF-IDF fitted inside <code>ColumnTransformer</code> on training data only.
+
+\section{Dataset Statistics}
+% Refer to notebook outputs and Fig. 1: Missing-value rates, fraud rate by logo presence, and word counts.
+
+\section{Methodology}
+\subsection{Learning Setting} Supervised imbalanced binary classification comparing Logistic Regression, Calibrated Linear SVM, Complement Naive Bayes, and Random Forest inside leakage-free <code>ColumnTransformer</code> pipelines.
+\subsection{Data Split Approach} Stratified 70/15/15 split (seed 42); class weighting handled imbalance during training, decision thresholds were tuned on validation F1, and test evaluation ran once.
+
+\section{Results and Analysis}
+% Refer to Fig. 2: Test Precision–Recall curves and calibrated Linear SVM confusion matrix.
+
+\section{Conclusion}
+Calibrated Linear SVM fusing 20k TF-IDF n-grams with missingness flags reaches 0.9349 PR-AUC. Adding pretrained sentence embeddings or domain-level URL checks could reduce clerical false positives.
+
+\section*{AI Use Disclosure}
+I used Antigravity (Google DeepMind, Gemini) for scaffolding the folder structure, scikit-learn/PyTorch boilerplate, two-column report formatting, and Sedap-styled dashboard UI. The following parts were substantially assisted by AI: notebook cell scaffolding, plotting utilities, and report LaTeX/PDF layout. I verified this content by executing all Pool A/B notebooks and Pool C EDA/baseline cells end-to-end and matching every table and figure to saved notebook outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+\end{document}

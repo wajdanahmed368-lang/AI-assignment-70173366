@@ -1,0 +1,156 @@
+{
+  "task_id": "A3",
+  "title": "Dry Bean Variety Recognition",
+  "pool": "Pool A (Numerical)",
+  "dataset": "UCI Dry Bean Dataset",
+  "samples": 13611,
+  "features": 16,
+  "classes": [
+    "BARBUNYA",
+    "BOMBAY",
+    "CALI",
+    "DERMASON",
+    "HOROZ",
+    "SEKER",
+    "SIRA"
+  ],
+  "class_counts": {
+    "DERMASON": 3546,
+    "SIRA": 2636,
+    "SEKER": 2027,
+    "HOROZ": 1928,
+    "CALI": 1630,
+    "BARBUNYA": 1322,
+    "BOMBAY": 522
+  },
+  "train_size": 9527,
+  "val_size": 2042,
+  "test_size": 2042,
+  "best_model": "SVM (RBF)",
+  "test_metrics": [
+    {
+      "Model": "SVM (RBF)",
+      "Val Macro-F1": 0.9418,
+      "Accuracy": 0.9265,
+      "Macro-F1": 0.9368,
+      "Weighted-F1": 0.9265
+    },
+    {
+      "Model": "MLP Classifier",
+      "Val Macro-F1": 0.9397,
+      "Accuracy": 0.9212,
+      "Macro-F1": 0.9324,
+      "Weighted-F1": 0.9211
+    },
+    {
+      "Model": "Random Forest",
+      "Val Macro-F1": 0.9338,
+      "Accuracy": 0.9202,
+      "Macro-F1": 0.9318,
+      "Weighted-F1": 0.9201
+    },
+    {
+      "Model": "LogReg (unweighted)",
+      "Val Macro-F1": 0.9382,
+      "Accuracy": 0.9182,
+      "Macro-F1": 0.9304,
+      "Weighted-F1": 0.9184
+    },
+    {
+      "Model": "LogReg (balanced)",
+      "Val Macro-F1": 0.9354,
+      "Accuracy": 0.9123,
+      "Macro-F1": 0.9275,
+      "Weighted-F1": 0.9127
+    }
+  ],
+  "tuning": [
+    {
+      "Model": "LogReg (unweighted)",
+      "Selected": "{'C': 10.0, 'class_weight': None}",
+      "Val Macro-F1": 0.9382
+    },
+    {
+      "Model": "LogReg (balanced)",
+      "Selected": "{'C': 10.0, 'class_weight': 'balanced'}",
+      "Val Macro-F1": 0.9354
+    },
+    {
+      "Model": "SVM (RBF)",
+      "Selected": "{'C': 30.0, 'gamma': 'scale'}",
+      "Val Macro-F1": 0.9418
+    },
+    {
+      "Model": "Random Forest",
+      "Selected": "{'n_estimators': 200, 'max_depth': None}",
+      "Val Macro-F1": 0.9338
+    },
+    {
+      "Model": "MLP Classifier",
+      "Selected": "{'hidden': (64, 32), 'alpha': 0.001}",
+      "Val Macro-F1": 0.9397
+    }
+  ],
+  "per_class_report": {
+    "BARBUNYA": {
+      "precision": 0.9275,
+      "recall": 0.8995,
+      "f1-score": 0.9133,
+      "support": 199.0
+    },
+    "BOMBAY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 78.0
+    },
+    "CALI": {
+      "precision": 0.9312,
+      "recall": 0.9388,
+      "f1-score": 0.935,
+      "support": 245.0
+    },
+    "DERMASON": {
+      "precision": 0.9212,
+      "recall": 0.9229,
+      "f1-score": 0.9221,
+      "support": 532.0
+    },
+    "HOROZ": {
+      "precision": 0.9555,
+      "recall": 0.9654,
+      "f1-score": 0.9604,
+      "support": 289.0
+    },
+    "SEKER": {
+      "precision": 0.9536,
+      "recall": 0.9474,
+      "f1-score": 0.9505,
+      "support": 304.0
+    },
+    "SIRA": {
+      "precision": 0.8741,
+      "recall": 0.8785,
+      "f1-score": 0.8763,
+      "support": 395.0
+    }
+  },
+  "pca_ablation": [
+    {
+      "k": 2,
+      "Macro-F1": 0.8749
+    },
+    {
+      "k": 4,
+      "Macro-F1": 0.9024
+    },
+    {
+      "k": 8,
+      "Macro-F1": 0.9368
+    },
+    {
+      "k": 16,
+      "Macro-F1": 0.9368
+    }
+  ]
+}

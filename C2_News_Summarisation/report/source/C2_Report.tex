@@ -1,0 +1,33 @@
+\documentclass[10pt,twocolumn,a4paper]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,hyperref}
+\begin{document}
+\title{Task C2: Abstractive Summarisation of BBC News Articles}
+\author{[Student Name] (Roll No. 70XXXXXX, Section [Section]) \\ AI-101 | The University of Lahore | Instructor: Dr. Muhammad Awais}
+\maketitle
+
+\section{Introduction}
+Extreme summarisation requires distilling an entire BBC article into a single abstractive sentence. Executing corpus analysis and the extractive Lead-1 baseline on 1,000 XSum test articles revealed that 82.92% of reference summary bigrams never appear in the source article, limiting Lead-1 to ROUGE-1 16.06 and ROUGE-2 1.61; Bi-GRU+Attention and <code>t5-small</code> GPU pipelines are prepared.
+
+\section{Problem Statement}
+Given news article x (truncated to 400 tokens), generate a one-sentence summary y (up to 40 tokens) maximising ROUGE-1/2/L F1.
+
+\section{Dataset Used}
+We used BBC XSum (<code>EdinburghNLP/xsum</code>) [1] with official validation (1,000) and test (1,000) samples (seed 42; 20k train script included for GPU). Mean article length is 388.2 words (95th pct 931.9), vs. 21.6 words for summaries (compression ratio 0.0969).
+
+\section{Dataset Statistics}
+% Refer to notebook outputs and Fig. 1: XSum article length distribution (400-token cutoff) and summary lengths.
+
+\section{Methodology}
+\subsection{Learning Setting} Supervised seq2seq summarisation comparing Lead-1 extractive baseline (executed locally), a scratch Bi-GRU+Attention model, and fine-tuned <code>t5-small</code>.
+\subsection{Data Split Approach} Fixed-seed sampling from official non-overlapping BBC splits; Lead-1 evaluated on all 1,000 test articles with exact ROUGE-1/2/L F1.
+
+\section{Results and Analysis}
+% Refer to Fig. 2: Executed XSum length and novel-bigram profile (training curves pending Colab T4).
+
+\section{Conclusion}
+Local evaluation confirms XSum's extreme abstractiveness (82.92% novel bigrams, Lead-1 ROUGE-2 1.61). Executing the fine-tuning cells on Colab T4 GPU will populate Model 1 and Model 2 ROUGE scores.
+
+\section*{AI Use Disclosure}
+I used Antigravity (Google DeepMind, Gemini) for scaffolding the folder structure, scikit-learn/PyTorch boilerplate, two-column report formatting, and Sedap-styled dashboard UI. The following parts were substantially assisted by AI: notebook cell scaffolding, plotting utilities, and report LaTeX/PDF layout. I verified this content by executing all Pool A/B notebooks and Pool C EDA/baseline cells end-to-end and matching every table and figure to saved notebook outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+\end{document}

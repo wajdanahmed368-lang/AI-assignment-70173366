@@ -1,0 +1,170 @@
+{
+  "task_id": "B2",
+  "title": "Wine Critic Score Prediction",
+  "pool": "Pool B (Mixed Numerical + Text)",
+  "dataset": "WineEnthusiast Reviews (GroNLP mirror)",
+  "raw_samples": 80458,
+  "dedup_samples": 74249,
+  "duplicates_removed": 6209,
+  "target_min": 80,
+  "target_max": 100,
+  "target_mean": 88.7,
+  "target_std": 3.14,
+  "corr_log_price": 0.6118,
+  "train_size": 59399,
+  "val_size": 7425,
+  "test_size": 7425,
+  "best_model": "Ridge (alpha=3.0)",
+  "test_metrics": [
+    {
+      "Model": "Ridge (alpha=3.0)",
+      "MAE": 1.161,
+      "RMSE": 1.4772,
+      "R2": 0.782
+    },
+    {
+      "Model": "SGDRegressor (alpha=1e-05)",
+      "MAE": 1.2445,
+      "RMSE": 1.5757,
+      "R2": 0.7519
+    },
+    {
+      "Model": "HistGB (Meta + SVD-100)",
+      "MAE": 1.2959,
+      "RMSE": 1.6502,
+      "R2": 0.7279
+    },
+    {
+      "Model": "Mean Baseline",
+      "MAE": 2.5993,
+      "RMSE": 3.1639,
+      "R2": -0.0001
+    }
+  ],
+  "ablation": [
+    {
+      "Feature Set": "Metadata Only",
+      "MAE": 1.668,
+      "RMSE": 2.101,
+      "R2": 0.559
+    },
+    {
+      "Feature Set": "Text Only",
+      "MAE": 1.3393,
+      "RMSE": 1.703,
+      "R2": 0.7102
+    },
+    {
+      "Feature Set": "Combined",
+      "MAE": 1.161,
+      "RMSE": 1.4772,
+      "R2": 0.782
+    }
+  ],
+  "band_mae": [
+    {
+      "band": "80-84",
+      "count": 725,
+      "mean": 1.507
+    },
+    {
+      "band": "85-89",
+      "count": 3635,
+      "mean": 1.022
+    },
+    {
+      "band": "90-94",
+      "count": 2878,
+      "mean": 1.207
+    },
+    {
+      "band": "95-100",
+      "count": 187,
+      "mean": 1.818
+    }
+  ],
+  "top_positive_words": [
+    {
+      "word": "delicious",
+      "coef": 5.974
+    },
+    {
+      "word": "beautiful",
+      "coef": 5.803
+    },
+    {
+      "word": "complex",
+      "coef": 5.722
+    },
+    {
+      "word": "gorgeous",
+      "coef": 5.525
+    },
+    {
+      "word": "beautifully",
+      "coef": 4.585
+    },
+    {
+      "word": "impressive",
+      "coef": 4.458
+    },
+    {
+      "word": "rich",
+      "coef": 4.282
+    },
+    {
+      "word": "wonderful",
+      "coef": 3.925
+    },
+    {
+      "word": "superb",
+      "coef": 3.692
+    },
+    {
+      "word": "great",
+      "coef": 3.669
+    }
+  ],
+  "top_negative_words": [
+    {
+      "word": "lacks",
+      "coef": -5.457
+    },
+    {
+      "word": "vegetal",
+      "coef": -4.847
+    },
+    {
+      "word": "simple",
+      "coef": -4.546
+    },
+    {
+      "word": "sour",
+      "coef": -4.48
+    },
+    {
+      "word": "thin",
+      "coef": -4.388
+    },
+    {
+      "word": "flat",
+      "coef": -3.947
+    },
+    {
+      "word": "sugary",
+      "coef": -3.908
+    },
+    {
+      "word": "bitter",
+      "coef": -3.892
+    },
+    {
+      "word": "watery",
+      "coef": -3.786
+    },
+    {
+      "word": "overripe",
+      "coef": -3.748
+    }
+  ]
+}

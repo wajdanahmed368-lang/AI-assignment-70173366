@@ -1,0 +1,61 @@
+{
+  "task_id": "C3",
+  "title": "Image Captioning (CNN + LSTM)",
+  "pool": "Pool C (Sequence-to-Sequence)",
+  "dataset": "Flickr8k",
+  "stats": {
+    "images_total": 8000,
+    "captions_total": 40000,
+    "train_images": 6000,
+    "val_images": 1000,
+    "test_images": 1000,
+    "caption_mean_len": 10.8,
+    "caption_median_len": 10.0,
+    "caption_max_len": 35,
+    "vocab_before_threshold": 7590,
+    "vocab_after_min_freq_5": 2531,
+    "top_10_words": [
+      [
+        "a",
+        46781
+      ],
+      [
+        "in",
+        14085
+      ],
+      [
+        "the",
+        13509
+      ],
+      [
+        "on",
+        8006
+      ],
+      [
+        "is",
+        6907
+      ],
+      [
+        "and",
+        6672
+      ],
+      [
+        "dog",
+        6159
+      ],
+      [
+        "with",
+        5763
+      ],
+      [
+        "man",
+        5374
+      ],
+      [
+        "of",
+        4967
+      ]
+    ]
+  },
+  "gpu_training_status": "Caption EDA & vocab statistics executed locally; CNN feature extraction & LSTM Merge/Attention models ready for Kaggle/Colab GPU"
+}

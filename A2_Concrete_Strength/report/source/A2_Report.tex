@@ -1,0 +1,33 @@
+\documentclass[10pt,twocolumn,a4paper]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,hyperref}
+\begin{document}
+\title{Task A2: Predicting Concrete Compressive Strength}
+\author{[Student Name] (Roll No. 70XXXXXX, Section [Section]) \\ AI-101 | The University of Lahore | Instructor: Dr. Muhammad Awais}
+\maketitle
+
+\section{Introduction}
+Waiting 28 days for laboratory concrete curing delays structural quality control. We trained five regression models on 1,030 mix-design samples from the UCI Concrete Compressive Strength dataset; Gradient Boosting with engineered <code>water/cement</code> and <code>log(age)</code> features reached a test RMSE of 4.082 MPa (R&sup2;=0.9353), reducing error by 58.3% over the raw linear baseline.
+
+\section{Problem Statement}
+Given x &isin; &#8477;<sup>8</sup> (or &#8477;<sup>10</sup> with domain features) describing mix ingredients in kg/m&sup3; and curing age in days, learn f : x &rarr; y &isin; [2.33, 82.60] MPa. Performance is judged by RMSE, MAE, and R&sup2;, where strong non-linearity in hydration age challenges linear models.
+
+\section{Dataset Used}
+We used the UCI Concrete Compressive Strength dataset (ID 165) [1], containing 1,030 samples, 8 numeric inputs, and 0 missing values (target mean 35.82 &plusmn; 16.71 MPa). We engineered <code>water/cement</code> ratio and <code>log(age)</code> and compared all models with and without them.
+
+\section{Dataset Statistics}
+% Refer to notebook outputs and Fig. 1: Skewed age distribution and non-linear strength relationships.
+
+\section{Methodology}
+\subsection{Learning Setting} Supervised regression comparing Linear Regression (baseline), Polynomial+Ridge (degree 2–3), Random Forest, Gradient Boosting, and MLPRegressor inside <code>StandardScaler</code> pipelines.
+\subsection{Data Split Approach} Fixed 80/20 split (seed 42) with 5-fold CV on the 824 training rows only; the 206-sample test set was evaluated once after tuning.
+
+\section{Results and Analysis}
+% Refer to Fig. 2: Predicted vs. actual strength and residuals for Gradient Boosting.
+
+\section{Conclusion}
+Combining domain-informed hydration features with tuned Gradient Boosting reaches R&sup2;=0.9353. Next, we would apply monotonic constraints and quantile loss for prediction intervals.
+
+\section*{AI Use Disclosure}
+I used Antigravity (Google DeepMind, Gemini) for scaffolding the folder structure, scikit-learn/PyTorch boilerplate, two-column report formatting, and Sedap-styled dashboard UI. The following parts were substantially assisted by AI: notebook cell scaffolding, plotting utilities, and report LaTeX/PDF layout. I verified this content by executing all Pool A/B notebooks and Pool C EDA/baseline cells end-to-end and matching every table and figure to saved notebook outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+\end{document}

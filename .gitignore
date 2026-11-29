@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.parquet
+*.csv
+*.xlsx
+*.xls
+*.h5
+*.pkl
+*.joblib
+.env
+*.log
+dashboard/scratch/

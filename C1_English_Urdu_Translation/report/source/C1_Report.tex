@@ -1,0 +1,33 @@
+\documentclass[10pt,twocolumn,a4paper]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,hyperref}
+\begin{document}
+\title{Task C1: English-to-Urdu Neural Machine Translation}
+\author{[Student Name] (Roll No. 70XXXXXX, Section [Section]) \\ AI-101 | The University of Lahore | Instructor: Dr. Muhammad Awais}
+\maketitle
+
+\section{Introduction}
+English-to-Urdu machine translation bridges SVO and morphologically rich SOV word order across distinct scripts. We implemented the complete OPUS-100 en–ur cleaning pipeline—reducing 753,913 noisy pairs to 431,215 clean pairs and sampling 80,000 training pairs—and prepared a Bi-GRU + Bahdanau Attention model and MarianMT benchmark for Colab T4 GPU execution.
+
+\section{Problem Statement}
+Given an English sentence x, generate its Urdu translation y &isin; V<sub>ur</sub>* maximising sacreBLEU and chrF on the cleaned test set under noisy subtitle/web-domain pairs.
+
+\section{Dataset Used}
+We used OPUS-100 (<code>Helsinki-NLP/opus-100</code>, config <code>en-ur</code>) [1]. Sequential filters removed empty/duplicate pairs (-29,505), non-Urdu targets (-1,510), and pairs with length &gt;30 tokens or ratio &gt;3 (-291,683), yielding 431,215 clean training pairs, 1,331 validation pairs, and 1,334 test pairs.
+
+\section{Dataset Statistics}
+% Refer to notebook outputs and Fig. 1: Executed OPUS-100 filtering funnel and English/Urdu sentence lengths.
+
+\section{Methodology}
+\subsection{Learning Setting} Supervised sequence-to-sequence NMT comparing a Bi-GRU encoder + Bahdanau-attention GRU decoder (trained from scratch) against pretrained <code>Helsinki-NLP/opus-mt-en-ur</code> (MarianMT).
+\subsection{Data Split Approach} Official train/validation/test splits cleaned before sampling an 80k training subset (seed 42); vocabulary and tokeniser fitted strictly on training text.
+
+\section{Results and Analysis}
+% Refer to Fig. 2: Executed OPUS-100 en–ur length distribution (GPU loss curves pending Colab run).
+
+\section{Conclusion}
+Strict filtering removed 42.8% noisy pairs from OPUS-100 en–ur and quantified 14.04% English OOV at 8k words. Running the saved GPU cells on Colab T4 will populate exact sacreBLEU, chrF, and attention heatmaps.
+
+\section*{AI Use Disclosure}
+I used Antigravity (Google DeepMind, Gemini) for scaffolding the folder structure, scikit-learn/PyTorch boilerplate, two-column report formatting, and Sedap-styled dashboard UI. The following parts were substantially assisted by AI: notebook cell scaffolding, plotting utilities, and report LaTeX/PDF layout. I verified this content by executing all Pool A/B notebooks and Pool C EDA/baseline cells end-to-end and matching every table and figure to saved notebook outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+\end{document}

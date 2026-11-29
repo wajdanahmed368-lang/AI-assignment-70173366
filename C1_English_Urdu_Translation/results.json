@@ -1,0 +1,27 @@
+{
+  "task_id": "C1",
+  "title": "English-to-Urdu Neural Machine Translation",
+  "pool": "Pool C (Sequence-to-Sequence)",
+  "dataset": "OPUS-100 (en-ur)",
+  "train_filter_counts": {
+    "Raw pairs": 753913,
+    "After removing empty": 753913,
+    "After deduplication": 724408,
+    "After Urdu-script check": 722898,
+    "After length<=30 & ratio<=3": 431215
+  },
+  "train_subset_size": 80000,
+  "val_clean_size": 1331,
+  "test_clean_size": 1334,
+  "stats": {
+    "en_mean_len": 13.88,
+    "en_median_len": 13.0,
+    "ur_mean_len": 16.04,
+    "ur_median_len": 15.0,
+    "en_full_vocab": 38030,
+    "ur_full_vocab": 22642,
+    "en_oov_at_8k": 14.04,
+    "ur_oov_at_8k": 8.33
+  },
+  "gpu_training_status": "Pending Colab/Kaggle T4 GPU execution (PyTorch not installed on local CPU host)"
+}

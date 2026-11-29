@@ -1,0 +1,33 @@
+\documentclass[10pt,twocolumn,a4paper]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,hyperref}
+\begin{document}
+\title{Task C3: Image Captioning with a CNN Encoder and an LSTM Decoder}
+\author{[Student Name] (Roll No. 70XXXXXX, Section [Section]) \\ AI-101 | The University of Lahore | Instructor: Dr. Muhammad Awais}
+\maketitle
+
+\section{Introduction}
+Image captioning maps visual semantics into fluent descriptions via CNN–LSTM architectures. Auditing all 8,000 Flickr8k images (40,000 captions) confirmed zero split leakage across 6,000/1,000/1,000 images and showed that thresholding at <code>min_freq=5</code> compacts the vocabulary from 7,590 to 2,531 tokens; ResNet-50 Merge and Attention LSTM GPU pipelines are prepared.
+
+\section{Problem Statement}
+Given an RGB image I, generate caption sequence y = (&lt;start&gt;, w<sub>1</sub>, ..., &lt;end&gt;) evaluated by Corpus BLEU-1..4 against all five reference captions.
+
+\section{Dataset Used}
+We used the Flickr8k corpus [1] (8,000 images &times; 5 captions = 40,000 captions). Captions were lowercased, stripped of punctuation, and wrapped with <code>&lt;start&gt;</code>/<code>&lt;end&gt;</code>. Mean caption length is 10.8 words (median 10.0, max 35).
+
+\section{Dataset Statistics}
+% Refer to notebook outputs and Fig. 1: Executed Flickr8k caption length distribution and top training words.
+
+\section{Methodology}
+\subsection{Learning Setting} Supervised image-to-text seq2seq using frozen ImageNet CNN encoders (ResNet-50 / EfficientNet-B0) paired with a Merge LSTM decoder and an Attention variation.
+\subsection{Data Split Approach} Split strictly by image ID (zero shared images between splits, verified by set-intersection assertions) with vocabulary built solely from the 6,000 training images.
+
+\section{Results and Analysis}
+% Refer to Fig. 2: Executed Flickr8k caption frequency statistics (BLEU curves pending GPU run).
+
+\section{Conclusion}
+We verified leak-free image splits and built a compact 2,531-word Flickr8k vocabulary. Executing the GPU feature-caching and LSTM cells on Kaggle/Colab will generate Corpus BLEU-1..4 and qualitative image captions.
+
+\section*{AI Use Disclosure}
+I used Antigravity (Google DeepMind, Gemini) for scaffolding the folder structure, scikit-learn/PyTorch boilerplate, two-column report formatting, and Sedap-styled dashboard UI. The following parts were substantially assisted by AI: notebook cell scaffolding, plotting utilities, and report LaTeX/PDF layout. I verified this content by executing all Pool A/B notebooks and Pool C EDA/baseline cells end-to-end and matching every table and figure to saved notebook outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+\end{document}

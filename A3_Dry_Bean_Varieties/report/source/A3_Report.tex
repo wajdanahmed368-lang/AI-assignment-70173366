@@ -1,0 +1,33 @@
+\documentclass[10pt,twocolumn,a4paper]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,hyperref}
+\begin{document}
+\title{Task A3: Dry Bean Variety Recognition from Shape Features}
+\author{[Student Name] (Roll No. 70XXXXXX, Section [Section]) \\ AI-101 | The University of Lahore | Instructor: Dr. Muhammad Awais}
+\maketitle
+
+\section{Introduction}
+Automated seed sorting requires distinguishing visually similar dry-bean cultivars from morphological measurements. Evaluating four classifiers on 13,611 UCI Dry Bean samples, RBF-SVM achieved 0.9368 test Macro-F1 (92.65% accuracy), and retaining just 8 PCA components preserved 100% of full-feature Macro-F1.
+
+\section{Problem Statement}
+Given x &isin; &#8477;<sup>16</sup> shape and dimensional features, learn f : x &rarr; y &isin; {1..7} across seven imbalanced bean varieties (522 Bombay to 3,546 Dermason). Macro-F1 is the primary metric so minority classes carry equal weight.
+
+\section{Dataset Used}
+We used the UCI Dry Bean Dataset (ID 602) [1] with 13,611 grains, 16 real-valued geometric features, and 0 missing values. Features were standardised strictly on the training split inside pipelines.
+
+\section{Dataset Statistics}
+% Refer to notebook outputs and Fig. 1: Class counts and 2-D PCA projection coloured by bean variety.
+
+\section{Methodology}
+\subsection{Learning Setting} Supervised 7-class classification comparing Multinomial Logistic Regression (unweighted vs. balanced), RBF-SVM, Random Forest, and MLPClassifier.
+\subsection{Data Split Approach} Stratified 70/15/15 split (seed 42); hyperparameters selected on the 2,042-sample validation set and evaluated once on the 2,042-sample test set.
+
+\section{Results and Analysis}
+% Refer to Fig. 2: 7&times;7 SVM confusion matrix and PCA Macro-F1 curve (k=2,4,8,16).
+
+\section{Conclusion}
+RBF-SVM achieves 0.9368 Macro-F1 and compresses cleanly to 8 PCA components with zero F1 loss. Future work could explore cost-sensitive thresholds specifically targeting Sira–Dermason separation.
+
+\section*{AI Use Disclosure}
+I used Antigravity (Google DeepMind, Gemini) for scaffolding the folder structure, scikit-learn/PyTorch boilerplate, two-column report formatting, and Sedap-styled dashboard UI. The following parts were substantially assisted by AI: notebook cell scaffolding, plotting utilities, and report LaTeX/PDF layout. I verified this content by executing all Pool A/B notebooks and Pool C EDA/baseline cells end-to-end and matching every table and figure to saved notebook outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+\end{document}

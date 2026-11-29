@@ -1,0 +1,33 @@
+\documentclass[10pt,twocolumn,a4paper]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,hyperref}
+\begin{document}
+\title{Task B2: Predicting Wine Critic Scores from Tasting Notes and Metadata}
+\author{[Student Name] (Roll No. 70XXXXXX, Section [Section]) \\ AI-101 | The University of Lahore | Instructor: Dr. Muhammad Awais}
+\maketitle
+
+\section{Introduction}
+Wine critic ratings reflect both objective provenance/price and subjective tasting notes. After deduplicating 80,458 WineEnthusiast reviews to 74,249 unique entries, Ridge Regression combining log(price), origin metadata, and 20k TF-IDF n-grams achieved RMSE 1.4772 points (R&sup2;=0.7820), cutting RMSE by 53.3% below the mean baseline.
+
+\section{Problem Statement}
+Given tasting note text, partly missing price, and categorical origin/variety, predict integer critic points y &isin; [80, 100]. Success is measured by MAE, RMSE, and R&sup2;, requiring pre-split deduplication to avoid severe leakage.
+
+\section{Dataset Used}
+We used the WineEnthusiast review corpus [1] (80,458 raw rows; 6,209 exact duplicate descriptions removed first, leaving 74,249 rows; target 88.70 &plusmn; 3.14 points). Features include median-imputed <code>log(price)</code> with missing indicator, top-35 one-hot categories, and 20k TF-IDF (1,2)-grams.
+
+\section{Dataset Statistics}
+% Refer to notebook outputs and Fig. 1: Critic points histogram, log(price) distribution, and top varieties.
+
+\section{Methodology}
+\subsection{Learning Setting} Supervised regression comparing Mean Baseline, Ridge Regression, SGDRegressor, and HistGradientBoosting (metadata + 100-D TruncatedSVD text).
+\subsection{Data Split Approach} Strict pre-split deduplication followed by an 80/10/10 split (seed 42); regularisation &alpha; tuned on validation RMSE and evaluated once on test.
+
+\section{Results and Analysis}
+% Refer to Fig. 2: Ridge residual plot and MAE per critic points band.
+
+\section{Conclusion}
+Ridge Regression on combined TF-IDF and log(price) metadata explains 78.2% of score variance after strict deduplication. Fine-tuning a pretrained transformer encoder could capture nuanced praise at 95+ points.
+
+\section*{AI Use Disclosure}
+I used Antigravity (Google DeepMind, Gemini) for scaffolding the folder structure, scikit-learn/PyTorch boilerplate, two-column report formatting, and Sedap-styled dashboard UI. The following parts were substantially assisted by AI: notebook cell scaffolding, plotting utilities, and report LaTeX/PDF layout. I verified this content by executing all Pool A/B notebooks and Pool C EDA/baseline cells end-to-end and matching every table and figure to saved notebook outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+\end{document}

@@ -1,0 +1,26 @@
+{
+  "task_id": "C2",
+  "title": "Abstractive News Summarisation (XSum)",
+  "pool": "Pool C (Sequence-to-Sequence)",
+  "dataset": "EdinburghNLP/xsum",
+  "val_sample": 1000,
+  "test_sample": 1000,
+  "stats": {
+    "article_mean_len": 388.2,
+    "article_median_len": 298.0,
+    "article_p95_len": 931.9,
+    "summary_mean_len": 21.6,
+    "summary_median_len": 21.0,
+    "summary_p95_len": 30.0,
+    "compression_ratio": 0.0969,
+    "novel_bigram_pct": 82.92
+  },
+  "lead1_baseline": {
+    "Model": "Lead-1 Baseline",
+    "ROUGE-1": 16.06,
+    "ROUGE-2": 1.61,
+    "ROUGE-L": 12.01,
+    "Avg Length": 22.0
+  },
+  "gpu_training_status": "Lead-1 baseline & EDA executed locally; Model 1 (BiGRU+Attn) & Model 2 (t5-small) ready for Colab/Kaggle GPU"
+}

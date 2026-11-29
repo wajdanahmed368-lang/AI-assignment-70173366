@@ -1,0 +1,215 @@
+{
+  "task_id": "A2",
+  "title": "Concrete Compressive Strength",
+  "pool": "Pool A (Numerical)",
+  "dataset": "UCI Concrete Compressive Strength",
+  "samples": 1030,
+  "features_base": 8,
+  "features_engineered": 10,
+  "target_min": 2.33,
+  "target_max": 82.6,
+  "target_mean": 35.82,
+  "target_std": 16.71,
+  "train_size": 824,
+  "test_size": 206,
+  "best_model": "Gradient Boosting",
+  "test_metrics": [
+    {
+      "Feature Set": "Base (8)",
+      "Model": "Linear Regression",
+      "MAE": 7.745,
+      "RMSE": 9.797,
+      "R2": 0.6275,
+      "CV_RMSE_mean": 10.628,
+      "CV_RMSE_std": 0.477
+    },
+    {
+      "Feature Set": "Base (8)",
+      "Model": "Poly + Ridge",
+      "MAE": 4.929,
+      "RMSE": 7.092,
+      "R2": 0.8048,
+      "CV_RMSE_mean": 6.221,
+      "CV_RMSE_std": 0.514
+    },
+    {
+      "Feature Set": "Base (8)",
+      "Model": "Random Forest",
+      "MAE": 3.807,
+      "RMSE": 5.575,
+      "R2": 0.8794,
+      "CV_RMSE_mean": 5.304,
+      "CV_RMSE_std": 0.407
+    },
+    {
+      "Feature Set": "Base (8)",
+      "Model": "Gradient Boosting",
+      "MAE": 3.293,
+      "RMSE": 4.752,
+      "R2": 0.9124,
+      "CV_RMSE_mean": 4.958,
+      "CV_RMSE_std": 0.49
+    },
+    {
+      "Feature Set": "Base (8)",
+      "Model": "MLP Regressor",
+      "MAE": 4.134,
+      "RMSE": 5.684,
+      "R2": 0.8746,
+      "CV_RMSE_mean": 5.661,
+      "CV_RMSE_std": 0.711
+    },
+    {
+      "Feature Set": "Engineered (10)",
+      "Model": "Linear Regression",
+      "MAE": 5.295,
+      "RMSE": 6.563,
+      "R2": 0.8329,
+      "CV_RMSE_mean": 7.06,
+      "CV_RMSE_std": 0.528
+    },
+    {
+      "Feature Set": "Engineered (10)",
+      "Model": "Poly + Ridge",
+      "MAE": 4.074,
+      "RMSE": 5.777,
+      "R2": 0.8705,
+      "CV_RMSE_mean": 4.861,
+      "CV_RMSE_std": 0.518
+    },
+    {
+      "Feature Set": "Engineered (10)",
+      "Model": "Random Forest",
+      "MAE": 3.664,
+      "RMSE": 5.275,
+      "R2": 0.892,
+      "CV_RMSE_mean": 5.283,
+      "CV_RMSE_std": 0.29
+    },
+    {
+      "Feature Set": "Engineered (10)",
+      "Model": "Gradient Boosting",
+      "MAE": 2.736,
+      "RMSE": 4.082,
+      "R2": 0.9353,
+      "CV_RMSE_mean": 4.777,
+      "CV_RMSE_std": 0.42
+    },
+    {
+      "Feature Set": "Engineered (10)",
+      "Model": "MLP Regressor",
+      "MAE": 3.794,
+      "RMSE": 5.245,
+      "R2": 0.8932,
+      "CV_RMSE_mean": 5.214,
+      "CV_RMSE_std": 0.383
+    }
+  ],
+  "tuning": [
+    {
+      "Model": "Linear Regression",
+      "Selected": {
+        "default": true
+      },
+      "CV RMSE": "7.060 \u00b1 0.528"
+    },
+    {
+      "Model": "Poly + Ridge",
+      "Selected": {
+        "poly_degree": 3,
+        "alpha": 10.0
+      },
+      "CV RMSE": "4.861 \u00b1 0.518"
+    },
+    {
+      "Model": "Random Forest",
+      "Selected": {
+        "max_depth": null,
+        "n_estimators": 150
+      },
+      "CV RMSE": "5.283 \u00b1 0.290"
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Selected": {
+        "learning_rate": 0.1,
+        "max_depth": 4,
+        "n_estimators": 300
+      },
+      "CV RMSE": "4.777 \u00b1 0.420"
+    },
+    {
+      "Model": "MLP Regressor",
+      "Selected": {
+        "alpha": 0.1,
+        "hidden_layer_sizes": [
+          128,
+          64
+        ]
+      },
+      "CV RMSE": "5.214 \u00b1 0.383"
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "water_cement_ratio",
+      "importance": 0.329
+    },
+    {
+      "feature": "age",
+      "importance": 0.2095
+    },
+    {
+      "feature": "log_age",
+      "importance": 0.1707
+    },
+    {
+      "feature": "slag",
+      "importance": 0.0875
+    },
+    {
+      "feature": "superplasticizer",
+      "importance": 0.0554
+    },
+    {
+      "feature": "cement",
+      "importance": 0.0415
+    },
+    {
+      "feature": "water",
+      "importance": 0.0373
+    },
+    {
+      "feature": "fine_agg",
+      "importance": 0.0366
+    },
+    {
+      "feature": "coarse_agg",
+      "importance": 0.0206
+    },
+    {
+      "feature": "fly_ash",
+      "importance": 0.0119
+    }
+  ],
+  "age_error_breakdown": [
+    {
+      "age_group": "<=7 days",
+      "count": 56,
+      "mean": 2.627,
+      "max": 10.111
+    },
+    {
+      "age_group": "8-28 days",
+      "count": 91,
+      "mean": 3.097,
+      "max": 19.065
+    },
+    {
+      "age_group": ">28 days",
+      "count": 59,
+      "mean": 2.281,
+      "max": 12.178
+    }
+  ]
+}

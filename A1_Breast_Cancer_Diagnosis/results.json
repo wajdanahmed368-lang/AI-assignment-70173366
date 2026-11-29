@@ -1,0 +1,172 @@
+{
+  "task_id": "A1",
+  "title": "Breast Cancer Diagnosis",
+  "pool": "Pool A (Numerical)",
+  "dataset": "Breast Cancer Wisconsin (Diagnostic)",
+  "samples": 569,
+  "features": 30,
+  "train_size": 455,
+  "test_size": 114,
+  "malignant_count": 212,
+  "benign_count": 357,
+  "best_model": "SVM (RBF)",
+  "test_metrics": [
+    {
+      "Model": "SVM (RBF)",
+      "Accuracy": 0.9737,
+      "Precision": 1.0,
+      "Recall": 0.9286,
+      "F1 (Malignant)": 0.963,
+      "ROC-AUC": 0.9927,
+      "CV_F1_mean": 0.9674,
+      "CV_F1_std": 0.0114
+    },
+    {
+      "Model": "Random Forest",
+      "Accuracy": 0.9737,
+      "Precision": 1.0,
+      "Recall": 0.9286,
+      "F1 (Malignant)": 0.963,
+      "ROC-AUC": 0.9931,
+      "CV_F1_mean": 0.9519,
+      "CV_F1_std": 0.0207
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.9649,
+      "Precision": 0.975,
+      "Recall": 0.9286,
+      "F1 (Malignant)": 0.9512,
+      "ROC-AUC": 0.996,
+      "CV_F1_mean": 0.964,
+      "CV_F1_std": 0.0207
+    },
+    {
+      "Model": "MLP Classifier",
+      "Accuracy": 0.9211,
+      "Precision": 0.9459,
+      "Recall": 0.8333,
+      "F1 (Malignant)": 0.8861,
+      "ROC-AUC": 0.9884,
+      "CV_F1_mean": 0.8687,
+      "CV_F1_std": 0.1017
+    }
+  ],
+  "tuning": [
+    {
+      "Model": "Logistic Regression",
+      "Best Params": {
+        "C": 1.0,
+        "penalty": "l2"
+      },
+      "CV F1 (mean\u00b1sd)": "0.9640 \u00b1 0.0207",
+      "CV Recall (mean\u00b1sd)": "0.9529 \u00b1 0.0399"
+    },
+    {
+      "Model": "SVM (RBF)",
+      "Best Params": {
+        "C": 10.0,
+        "gamma": "scale"
+      },
+      "CV F1 (mean\u00b1sd)": "0.9674 \u00b1 0.0114",
+      "CV Recall (mean\u00b1sd)": "0.9647 \u00b1 0.0288"
+    },
+    {
+      "Model": "Random Forest",
+      "Best Params": {
+        "max_depth": 8,
+        "min_samples_leaf": 1,
+        "n_estimators": 100
+      },
+      "CV F1 (mean\u00b1sd)": "0.9519 \u00b1 0.0207",
+      "CV Recall (mean\u00b1sd)": "0.9412 \u00b1 0.0416"
+    },
+    {
+      "Model": "MLP Classifier",
+      "Best Params": {
+        "alpha": 0.0001,
+        "hidden_layer_sizes": [
+          64
+        ]
+      },
+      "CV F1 (mean\u00b1sd)": "0.8687 \u00b1 0.1017",
+      "CV Recall (mean\u00b1sd)": "0.8235 \u00b1 0.1234"
+    }
+  ],
+  "threshold_study": {
+    "default_threshold": 0.5,
+    "default_recall": 0.9286,
+    "default_precision": 1.0,
+    "tuned_threshold": 0.42,
+    "tuned_recall": 0.9524,
+    "tuned_precision": 0.9756,
+    "fp_at_tuned": 1,
+    "fn_at_tuned": 2
+  },
+  "top_features": [
+    {
+      "feature": "worst area",
+      "abs_lr_coef": 0.9005,
+      "lr_coef": 0.9005,
+      "rf_importance": 0.1504
+    },
+    {
+      "feature": "worst concave points",
+      "abs_lr_coef": 0.704,
+      "lr_coef": 0.704,
+      "rf_importance": 0.1268
+    },
+    {
+      "feature": "worst radius",
+      "abs_lr_coef": 0.897,
+      "lr_coef": 0.897,
+      "rf_importance": 0.0939
+    },
+    {
+      "feature": "worst perimeter",
+      "abs_lr_coef": 0.7231,
+      "lr_coef": 0.7231,
+      "rf_importance": 0.0842
+    },
+    {
+      "feature": "mean concave points",
+      "abs_lr_coef": 0.9528,
+      "lr_coef": 0.9528,
+      "rf_importance": 0.0806
+    },
+    {
+      "feature": "mean perimeter",
+      "abs_lr_coef": 0.3532,
+      "lr_coef": 0.3532,
+      "rf_importance": 0.0773
+    },
+    {
+      "feature": "mean radius",
+      "abs_lr_coef": 0.3612,
+      "lr_coef": 0.3612,
+      "rf_importance": 0.0617
+    },
+    {
+      "feature": "mean concavity",
+      "abs_lr_coef": 0.7823,
+      "lr_coef": 0.7823,
+      "rf_importance": 0.0509
+    }
+  ],
+  "ablation_corr_pruning": [
+    {
+      "Feature Set": "All Features (30)",
+      "Accuracy": 0.9737,
+      "Recall": 0.9286,
+      "F1": 0.963,
+      "ROC-AUC": 0.9927
+    },
+    {
+      "Feature Set": "Pruned |r|<=0.90 (20)",
+      "Accuracy": 0.9737,
+      "Recall": 0.9524,
+      "F1": 0.9639,
+      "ROC-AUC": 0.9911
+    }
+  ]
+}

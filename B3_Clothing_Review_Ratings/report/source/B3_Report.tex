@@ -1,0 +1,33 @@
+\documentclass[10pt,twocolumn,a4paper]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,hyperref}
+\begin{document}
+\title{Task B3: Predicting Star Ratings of E-Commerce Clothing Reviews}
+\author{[Student Name] (Roll No. 70XXXXXX, Section [Section]) \\ AI-101 | The University of Lahore | Instructor: Dr. Muhammad Awais}
+\maketitle
+
+\section{Introduction}
+E-commerce star ratings are heavily skewed toward 5 stars, making minority negative/neutral feedback hard to detect. On 22,641 non-empty women's clothing reviews (strictly excluding <code>recommended_ind</code>), class-balanced Multinomial Logistic Regression achieved 0.4679 5-class Macro-F1 (MAE 0.4698), and reframing to 3 sentiment tiers raised Macro-F1 to 0.6371 (accuracy 80.81%).
+
+\section{Problem Statement}
+Given review text, reviewer age, log(1+helpful votes), length, and product hierarchy, predict ordinal star rating y &isin; {1..5} without target leakage from <code>recommended_ind</code> (entered simultaneously by the customer). Primary metric is Macro-F1.
+
+\section{Dataset Used}
+We used the Women's E-Commerce Clothing Reviews dataset [1] (22,641 non-empty reviews after dropping 845 blank texts; ratings 1–5 count: 821 / 1,549 / 2,823 / 4,908 / 12,540). We combined 15k word (1,2)-gram TF-IDF with 4 numeric and 3 one-hot category features.
+
+\section{Dataset Statistics}
+% Refer to notebook outputs and Fig. 1: Star rating skew, review length by rating, and reviewer age distribution.
+
+\section{Methodology}
+\subsection{Learning Setting} Supervised 5-class ordinal classification comparing unweighted vs. balanced Logistic Regression, LinearSVC, and Random Forest.
+\subsection{Data Split Approach} Stratified 70/15/15 split (seed 42); all scalers/TF-IDF/encoders fitted on training rows only, evaluated once on the 3,397 test rows.
+
+\section{Results and Analysis}
+% Refer to Fig. 2: 5-star confusion matrix and 3-class sentiment confusion matrix.
+
+\section{Conclusion}
+Class weighting lifts 5-star Macro-F1 by +0.0805 over unweighted Logistic Regression, while 3-class reframing offers 80.8% actionable accuracy. Ordinal regression or transformer embeddings could further separate 1-vs-2 stars.
+
+\section*{AI Use Disclosure}
+I used Antigravity (Google DeepMind, Gemini) for scaffolding the folder structure, scikit-learn/PyTorch boilerplate, two-column report formatting, and Sedap-styled dashboard UI. The following parts were substantially assisted by AI: notebook cell scaffolding, plotting utilities, and report LaTeX/PDF layout. I verified this content by executing all Pool A/B notebooks and Pool C EDA/baseline cells end-to-end and matching every table and figure to saved notebook outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+\end{document}

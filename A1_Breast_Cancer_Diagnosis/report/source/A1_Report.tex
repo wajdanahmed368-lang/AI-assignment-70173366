@@ -1,0 +1,33 @@
+\documentclass[10pt,twocolumn,a4paper]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,hyperref}
+\begin{document}
+\title{Task A1: Breast Cancer Diagnosis from Cell-Nucleus Measurements}
+\author{[Student Name] (Roll No. 70XXXXXX, Section [Section]) \\ AI-101 | The University of Lahore | Instructor: Dr. Muhammad Awais}
+\maketitle
+
+\section{Introduction}
+Early detection of malignant breast masses from fine-needle aspirate (FNA) imaging reduces diagnostic delay and mortality. We benchmarked four supervised classifiers on the Wisconsin Diagnostic Breast Cancer dataset inside leakage-free scaling pipelines; tuned RBF-SVM achieved a test F1 of 0.9630 (ROC-AUC 0.9927), and lowering its decision threshold to 0.42 raised malignant recall to 0.9524 at a precision of 0.9756.
+
+\section{Problem Statement}
+Given x &isin; &#8477;<sup>30</sup> representing mean, standard error, and worst nucleus measurements, learn f : x &rarr; y &isin; {0, 1} where y = 1 denotes malignant (positive) and y = 0 denotes benign. Primary metrics are malignant recall, F1, and ROC-AUC because false negatives (missed malignancies) carry far higher clinical cost than false alarms.
+
+\section{Dataset Used}
+We used the Breast Cancer Wisconsin (Diagnostic) dataset [1] via <code>sklearn.datasets.load_breast_cancer()</code> (569 samples, 30 real-valued features, 0% missing values, 212 malignant / 357 benign). Targets were recoded so malignant = 1. No rows were dropped; feature standardisation was fitted exclusively inside training pipelines.
+
+\section{Dataset Statistics}
+% Refer to notebook outputs and Fig. 1: Class balance and correlation heatmap of the 10 mean nucleus features.
+
+\section{Methodology}
+\subsection{Learning Setting} Supervised binary classification comparing Logistic Regression (linear baseline), RBF-SVM (non-linear margin), Random Forest (tree ensemble), and MLP (neural baseline), each wrapped with <code>StandardScaler</code> in a scikit-learn <code>Pipeline</code>.
+\subsection{Data Split Approach} Stratified 80/20 train/test split (seed 42). Hyperparameters were tuned strictly on the 455 training samples via 5-fold stratified cross-validation optimising F1; the 114-sample test set was evaluated once.
+
+\section{Results and Analysis}
+% Refer to Fig. 2: Test-set ROC curves across all models and SVM confusion matrix (t=0.50).
+
+\section{Conclusion}
+RBF-SVM inside a standardised pipeline provides strong discrimination (ROC-AUC 0.9927) and reliably achieves &ge;95% screening recall with minimal precision loss at t=0.42. Next, we would calibrate probabilities with isotonic regression and test nested CV.
+
+\section*{AI Use Disclosure}
+I used Antigravity (Google DeepMind, Gemini) for scaffolding the folder structure, scikit-learn/PyTorch boilerplate, two-column report formatting, and Sedap-styled dashboard UI. The following parts were substantially assisted by AI: notebook cell scaffolding, plotting utilities, and report LaTeX/PDF layout. I verified this content by executing all Pool A/B notebooks and Pool C EDA/baseline cells end-to-end and matching every table and figure to saved notebook outputs. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.
+
+\end{document}

@@ -1,0 +1,115 @@
+{
+  "task_id": "B3",
+  "title": "Clothing Review Star Ratings",
+  "pool": "Pool B (Mixed Numerical + Text)",
+  "dataset": "Women's E-Commerce Clothing Reviews",
+  "samples": 22641,
+  "rating_counts": {
+    "1": 821,
+    "2": 1549,
+    "3": 2823,
+    "4": 4908,
+    "5": 12540
+  },
+  "train_size": 15848,
+  "val_size": 3396,
+  "test_size": 3397,
+  "best_model": "LogReg (balanced)",
+  "test_metrics": [
+    {
+      "Model": "LogReg (unweighted)",
+      "Val Macro-F1": 0.391,
+      "Accuracy": 0.6529,
+      "Macro-F1": 0.3874,
+      "Weighted-F1": 0.6128,
+      "Ordinal MAE": 0.4595
+    },
+    {
+      "Model": "LogReg (balanced)",
+      "Val Macro-F1": 0.4454,
+      "Accuracy": 0.6294,
+      "Macro-F1": 0.4679,
+      "Weighted-F1": 0.6378,
+      "Ordinal MAE": 0.4698
+    },
+    {
+      "Model": "LinearSVC (unweighted)",
+      "Val Macro-F1": 0.4022,
+      "Accuracy": 0.6488,
+      "Macro-F1": 0.3967,
+      "Weighted-F1": 0.6119,
+      "Ordinal MAE": 0.4592
+    },
+    {
+      "Model": "LinearSVC (balanced)",
+      "Val Macro-F1": 0.4498,
+      "Accuracy": 0.6473,
+      "Macro-F1": 0.4575,
+      "Weighted-F1": 0.6367,
+      "Ordinal MAE": 0.4486
+    },
+    {
+      "Model": "Random Forest (balanced)",
+      "Val Macro-F1": 0.3476,
+      "Accuracy": 0.612,
+      "Macro-F1": 0.3477,
+      "Weighted-F1": 0.5564,
+      "Ordinal MAE": 0.5611
+    }
+  ],
+  "ablation": [
+    {
+      "Feature Set": "Structured Only",
+      "Accuracy": 0.2417,
+      "Macro-F1": 0.186,
+      "Weighted-F1": 0.2886,
+      "Ordinal MAE": 1.6721
+    },
+    {
+      "Feature Set": "Text Only",
+      "Accuracy": 0.635,
+      "Macro-F1": 0.479,
+      "Weighted-F1": 0.6429,
+      "Ordinal MAE": 0.4607
+    },
+    {
+      "Feature Set": "Combined",
+      "Accuracy": 0.6294,
+      "Macro-F1": 0.4679,
+      "Weighted-F1": 0.6378,
+      "Ordinal MAE": 0.4698
+    }
+  ],
+  "three_class_metrics": {
+    "Accuracy": 0.8081,
+    "Macro-F1": 0.6371,
+    "Weighted-F1": 0.8201
+  },
+  "per_class_recall": {
+    "1": 0.3577,
+    "2": 0.3534,
+    "3": 0.4151,
+    "4": 0.4803,
+    "5": 0.7879
+  },
+  "misclassified_examples": [
+    {
+      "true": 2,
+      "pred": 3,
+      "dept": "Tops",
+      "snippet": "I really wanted to love this shirt. the snowflake and stripe design is really cute, and the fabric is of nice quality. it's a very loose fit, which i would've been willing to work "
+    },
+    {
+      "true": 5,
+      "pred": 3,
+      "dept": "Tops",
+      "snippet": "I actually like my shirt more than the other reviewers it seems. i am little (5'1\" and 103) and i don't think it's too boxy at all. i like the way it hangs. and i'll say i like it "
+    },
+    {
+      "true": 4,
+      "pred": 5,
+      "dept": "Dresses",
+      "snippet": "Loved this dress and was even happier to learn i could order it in petite!!"
+    }
+  ]
+}
